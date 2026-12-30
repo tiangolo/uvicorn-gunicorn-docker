@@ -38,6 +38,7 @@
 
 ### Internal
 
+* ⬆ Bump the github-actions group across 1 directory with 5 updates. PR [#339](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/339) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump the github-actions group across 1 directory with 3 updates. PR [#333](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/333) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * 👷 Migrate automatic labels to Latest Changes. PR [#325](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/325) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Remove legacy label check. PR [#324](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/324) by [@tiangolo](https://github.com/tiangolo).
