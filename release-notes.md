@@ -12,6 +12,7 @@
 
 ### Upgrades
 
+* ⬆️ Upgrade Uvicorn to 0.58.0. PR [#343](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/343) by [@tiangolo](https://github.com/tiangolo).
 * ⬆ Bump gunicorn from 26.2.0 to 27.0.1. PR [#340](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/340) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump uvicorn from 0.52.4 to 0.54.0. PR [#337](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/337) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump gunicorn from 26.0.0 to 26.2.0. PR [#332](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/332) by [@dependabot[bot]](https://github.com/apps/dependabot).
