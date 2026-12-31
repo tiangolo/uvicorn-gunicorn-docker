@@ -51,7 +51,7 @@ The last date tags for these versions are:
 
 # uvicorn-gunicorn
 
-[**Docker**](https://www.docker.com/) image with [**Uvicorn**](https://www.uvicorn.org/) managed by [**Gunicorn**](https://gunicorn.org/) for high-performance web applications in **[Python](https://www.python.org/)** with performance auto-tuning.
+[**Docker**](https://www.docker.com/) image with [**Uvicorn**](https://uvicorn.dev/) managed by [**Gunicorn**](https://gunicorn.org/) for high-performance web applications in **[Python](https://www.python.org/)** with performance auto-tuning.
 
 **GitHub repo**: [https://github.com/tiangolo/uvicorn-gunicorn-docker](https://github.com/tiangolo/uvicorn-gunicorn-docker)
 
@@ -67,7 +67,7 @@ This image has an **auto-tuning** mechanism included to start a number of worker
 
 ## 🚨 WARNING: You Probably Don't Need this Docker Image
 
-You are probably using **Kubernetes** or similar tools. In that case, you probably **don't need this image** (or any other **similar base image**). You are probably better off **building a Docker image from scratch** as explained in the docs for [FastAPI in Containers - Docker: Build a Docker Image for FastAPI](https://fastapi.tiangolo.com/deployment/docker/#replication-number-of-processes), that same process and ideas could be applied to other ASGI frameworks.
+You are probably using **Kubernetes** or similar tools. In that case, you probably **don't need this image** (or any other **similar base image**). You are probably better off **building a Docker image from scratch** as explained in the docs for [FastAPI in Containers - Docker: Build a Docker Image for FastAPI](https://fastapi.tiangolo.com/deployment/docker/#build-a-docker-image-for-fastapi), that same process and ideas could be applied to other ASGI frameworks.
 
 ### Cluster Replication
 
@@ -119,7 +119,7 @@ You can read more about it in the [FastAPI Docs about Deployment with Docker](ht
 
 ## Technical Details
 
-Uvicorn didn't have support for managing worker processing including restarting dead workers. But now it does.
+Uvicorn didn't have support for managing worker processes including restarting dead workers. But now it does.
 
 Before that, Gunicorn could be used as a process manager, running Uvicorn workers. This added complexity that is no longer necessary.
 
@@ -176,7 +176,7 @@ Or otherwise a file at `/app/main.py`.
 
 And will expect it to contain a variable `app` with your "ASGI" application.
 
-Then you can build your image from the directory that has your `Dockerfile`, e.g:
+Then you can build your image from the directory that has your `Dockerfile`, e.g.:
 
 ```bash
 docker build -t myimage ./
@@ -393,7 +393,7 @@ It is the host inside of the container.
 
 So, for example, if you set this variable to `127.0.0.1`, it will only be available inside the container, not in the host running it.
 
-It's is provided for completeness, but you probably shouldn't change it.
+It's provided for completeness, but you probably shouldn't change it.
 
 By default:
 
@@ -475,7 +475,7 @@ docker run -d -p 80:8080 -e WORKER_CLASS="uvicorn.workers.UvicornH11Worker" myim
 
 Workers silent for more than this many seconds are killed and restarted.
 
-Read more about it in the [Gunicorn docs: timeout](https://docs.gunicorn.org/en/stable/settings.html#timeout).
+Read more about it in the [Gunicorn docs: timeout](https://gunicorn.org/reference/settings/#timeout).
 
 By default, set to `120`.
 
@@ -491,7 +491,7 @@ docker run -d -p 80:8080 -e TIMEOUT="20" myimage
 
 The number of seconds to wait for requests on a Keep-Alive connection.
 
-Read more about it in the [Gunicorn docs: keepalive](https://docs.gunicorn.org/en/stable/settings.html#keepalive).
+Read more about it in the [Gunicorn docs: keepalive](https://gunicorn.org/reference/settings/#keepalive).
 
 By default, set to `2`.
 
@@ -505,7 +505,7 @@ docker run -d -p 80:8080 -e KEEP_ALIVE="20" myimage
 
 Timeout for graceful workers restart.
 
-Read more about it in the [Gunicorn docs: graceful-timeout](https://docs.gunicorn.org/en/stable/settings.html#graceful-timeout).
+Read more about it in the [Gunicorn docs: graceful-timeout](https://gunicorn.org/reference/settings/#graceful_timeout).
 
 By default, set to `120`.
 
@@ -547,17 +547,17 @@ docker run -d -p 80:8080 -e ERROR_LOG= myimage
 
 Any additional command line settings for Gunicorn can be passed in the `GUNICORN_CMD_ARGS` environment variable.
 
-Read more about it in the [Gunicorn docs: Settings](https://docs.gunicorn.org/en/stable/settings.html#settings).
+Read more about it in the [Gunicorn docs: Settings](https://gunicorn.org/reference/settings/#settings).
 
 These settings will have precedence over the other environment variables and any Gunicorn config file.
 
-For example, if you have a custom TLS/SSL certificate that you want to use, you could copy them to the Docker image or mount them in the container, and set [`--keyfile` and `--certfile`](http://docs.gunicorn.org/en/latest/settings.html#ssl) to the location of the files, for example:
+For example, if you have a custom TLS/SSL certificate that you want to use, you could copy them to the Docker image or mount them in the container, and set [`--keyfile` and `--certfile`](https://gunicorn.org/reference/settings/#ssl) to the location of the files, for example:
 
 ```bash
 docker run -d -p 80:8080 -e GUNICORN_CMD_ARGS="--keyfile=/secrets/key.pem --certfile=/secrets/cert.pem" -e PORT=443 myimage
 ```
 
-**Note**: instead of handling TLS/SSL yourself and configuring it in the container, it's recommended to use a "TLS Termination Proxy" like [Traefik](https://docs.traefik.io/). You can read more about it in the [FastAPI documentation about HTTPS](https://fastapi.tiangolo.com/deployment/#https).
+**Note**: instead of handling TLS/SSL yourself and configuring it in the container, it's recommended to use a "TLS Termination Proxy" like [Traefik](https://doc.traefik.io/traefik/). You can read more about it in the [FastAPI documentation about HTTPS](https://fastapi.tiangolo.com/deployment/https/).
 
 #### `PRE_START_PATH`
 
@@ -587,7 +587,7 @@ You can override it by including a file in:
 
 If you need to run anything before starting the app, you can add a file `prestart.sh` to the directory `/app`. The image will automatically detect and run it before starting everything.
 
-For example, if you want to add Alembic SQL migrations (with SQLALchemy), you could create a `./app/prestart.sh` file in your code directory (that will be copied by your `Dockerfile`) with:
+For example, if you want to add Alembic SQL migrations (with SQLAlchemy), you could create a `./app/prestart.sh` file in your code directory (that will be copied by your `Dockerfile`) with:
 
 ```bash
 #! /usr/bin/env bash
@@ -674,7 +674,7 @@ Alpine is more useful for other languages where you build a static binary in one
 
 But for Python, as Alpine doesn't use the standard tooling used for building Python extensions, when installing packages, in many cases Python (`pip`) won't find a precompiled installable package (a "wheel") for Alpine. And after debugging lots of strange errors you will realize that you have to install a lot of extra tooling and build a lot of dependencies just to use some of these common Python packages. 😩
 
-This means that, although the original Alpine image might have been small, you end up with a an image with a size comparable to the size you would have gotten if you had just used a standard Python image (based on Debian), or in some cases even larger. 🤯
+This means that, although the original Alpine image might have been small, you end up with an image with a size comparable to the size you would have gotten if you had just used a standard Python image (based on Debian), or in some cases even larger. 🤯
 
 And in all those cases, it will take much longer to build, consuming much more resources, building dependencies for longer, and also increasing its carbon footprint, as you are using more CPU time and energy for each build. 🌳
 
