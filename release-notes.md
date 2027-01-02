@@ -41,6 +41,7 @@
 
 ### Internal
 
+* ⬆ Bump the github-actions group with 3 updates. PR [#345](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/345) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * 🔥 Drop support for Python 3.10. PR [#342](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/342) by [@tiangolo](https://github.com/tiangolo).
 * ⬆ Bump the github-actions group across 1 directory with 5 updates. PR [#339](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/339) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump the github-actions group across 1 directory with 3 updates. PR [#333](https://github.com/tiangolo/uvicorn-gunicorn-docker/pull/333) by [@dependabot[bot]](https://github.com/apps/dependabot).
